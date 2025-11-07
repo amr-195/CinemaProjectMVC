@@ -1,0 +1,78 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@model CinemaProject.ViewModels.ValidateOTPVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Validate OTP";
+}
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] | Falcon</title>
+    <link href="~/assets/css/theme.min.css" rel="stylesheet" id="style-default" />
+    <link href="~/assets/css/user.min.css" rel="stylesheet" id="user-style-default" />
+    <script src="~/assets/js/config.js"></script>
+</head>
+<body>
+    <main class="main" id="top">
+        <div class="container" data-layout="container">
+            <div class="row flex-center min-vh-100 py-6">
+                <div class="col-sm-10 col-md-8 col-lg-6 col-xl-5 col-xxl-4">
+                    <a class="d-flex flex-center mb-4" href="/">
+                        <img class="me-2" src="~/assets/img/icons/spot-illustrations/falcon.png" alt="" width="58" />
+                        <span class="font-sans-serif fw-bolder fs-5 d-inline-block">Falcon</span>
+                    </a>
+                    <div class="card">
+                        <div class="card-body p-4 p-sm-5 text-center">
+                            <div class="mb-4">
+                                <span class="fas fa-shield-alt text-primary" style="font-size: 4rem;"></span>
+                            </div>
+                            <h5 class="mb-3">Enter OTP Code</h5>
+                            <p class="text-muted mb-4">
+                                We've sent a 4-digit code to your email.<br />
+                                Please enter it below to verify your account.
+                            </p>
+
+                            <form asp-action="ValidateOTP" asp-controller="Account" asp-area="Identity" method="post" class="text-start">
+                                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                                <input type="hidden" asp-for="ApplicationUserId" />
+
+                                <div class="mb-3">
+                                    <input asp-for="OTP" class="form-control text-center"
+                                           style="font-size: 1.5rem; letter-spacing: 0.5rem;"
+                                           placeholder="0000"
+                                           maxlength="4"
+                                           pattern="[0-9]{4}" />
+                                    <span asp-validation-for="OTP" class="text-danger"></span>
+                                </div>
+
+                                <button class="btn btn-primary d-block w-100 mt-3" type="submit">Verify Code</button>
+                            </form>
+
+                            <div class="mt-4">
+                                <small class="text-muted">
+                                    Didn't receive the code?
+                                    <a asp-action="ForgetPassword" asp-controller="Account" asp-area="Identity">Resend</a>
+                                </small>
+                            </div>
+
+                            <a class="btn btn-link p-0 fs--1 mt-3" asp-controller="Account" asp-action="Login" asp-area="Identity">
+                                <span class="fas fa-chevron-left me-1"></span> Back to login
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="~/vendors/bootstrap/bootstrap.min.js"></script>
+    <script src="~/assets/js/theme.js"></script>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>
